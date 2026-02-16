@@ -1,0 +1,82 @@
+{% extends "main.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %} 
+<style>
+/* dashboard.css */
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: #f9fafb;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 25px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    color: #111827;
+    border-bottom: 2px solid #2563eb;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.user-info div {
+    margin: 8px 0;
+    font-size: 16px;
+    color: #374151;
+}
+
+a.active-link {
+    display: inline-block;
+    background: #2563eb;
+    color: white !important;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+a.active-link:hover {
+    background: #1d4ed8;
+}
+
+</style>
+<div class="container">
+    <div class="card">
+        <div class="section-title">User Information</div>
+        <div class="user-info">
+            <div><strong>Username:</strong> {{ user.username }}</div>
+            <div><strong>Email:</strong> {{ user.email }}</div>
+            <div><strong>Joined At:</strong> {{ user.date_joined }}</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="section-title">Actions</div>
+        <a href="{% url 'cart' %}">Go to Cart</a>
+    </div>
+</div>
+{% endblock %}

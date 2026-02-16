@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>{% block title %}{% endblock title %}</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'index.css' %}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+        {% block extra_css %}
+        
+        {% endblock  %}
+    </head>
+    <body>
+    
+        <nav class="navbar">
+    <div class="logo"><a href="{% url 'index' %}">XYZShop</a></div>
+
+    <div class="menu-toggle" id="menu-toggle">
+      ☰
+    </div>
+
+    <ul class="nav-links" id="nav-links">
+      <li class="search_bar">
+    <form method="get" class="search" action="">
+        <label class="label-style">
+            <i class="fa fa-search"></i>
+        </label>
+
+        <input type="search" name="q" placeholder="Search..." class="search-input">
+
+        <button type="submit" class="search-btn">Search</button>
+    </form>
+</li>
+
+      <li><a href="{% url 'browse' %}">Browse</a></li>
+      {% if user.is_authenticated %}
+      <li class = "Bgbox1"><a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active-link{% endif %}">Dashboard</a></li>
+      <li class = "Bgbox2"><a href="{% url 'logout' %}">Log out</a></li>
+      {% else %}
+      <li class = "Bgbox1"><a href="{% url 'signup' %}">Sign-Up</a></li>
+      <li class = "Bgbox2"><a href="{% url 'login' %}">Log In</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+
+  <script>
+    const toggle = document.getElementById("menu-toggle");
+    const links = document.getElementById("nav-links");
+
+    toggle.addEventListener("click", () => {
+      links.classList.toggle("active");
+    });
+  </script>
+
+    {% block content %}{% endblock content %}
+        
+        <script src="" async defer></script>
+
+
+
+  <footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-about">
+      <h3>XYZShop</h3>
+      <p>Oi kire Oi kire Modhu</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-social">
+      <h4>Follow Us</h4>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 MyBrand. All rights reserved.</p>
+  </div>
+</footer>
+
+
+
+
+    </body>
+</html>

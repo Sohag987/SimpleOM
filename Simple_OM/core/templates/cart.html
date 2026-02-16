@@ -1,0 +1,41 @@
+{% extends "main.html" %}
+{% block title %}Cart-Checkout{% endblock %}
+{% block content %} 
+
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'cart.css' %}">
+<script src="{% static 'cart.js' %}" defer></script>
+
+<main class="product-container">
+
+    {% for item in cart_items %}
+    <div class="product-card">
+        <a href="{% url 'detail' item.product.id %}">
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+        </a>
+        <h3>{{ item.product.name }}</h3>
+        <p>{{ item.product.prie }} BDT</p>
+        <div> 
+            <form action ="{% url 'remove_from_cart' item.id %}" method ="POST">
+             {% csrf_token %}
+             <button type="submit">Remove</button>
+                
+            </form> 
+        </div>
+       
+    </div>
+    {% endfor %}
+     <div class ="msg" >
+
+            {% for msg in  messages %}
+            <h5>{{msg}}</h5>
+
+            {% endfor %}
+        </div>
+
+</main>
+
+
+
+{% endblock %}+

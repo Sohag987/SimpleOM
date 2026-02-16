@@ -1,0 +1,293 @@
+{% extends "main.html" %}
+
+{% block title %}Browse items{% endblock %}
+
+{% block content %} 
+
+<style>
+/* General Body Styles */
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa; /* Lighter background */
+    color: #343a40; /* Darker text for better readability */
+    line-height: 1.6;
+}
+
+/* Container for the Grid */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Slightly wider cards */
+    gap: 30px; /* Increased gap between items */
+    padding: 30px;
+    max-width: 1300px; /* Wider main container */
+    margin: 30px auto;
+    background-color: #ffffff;
+    border-radius: 12px; /* More rounded corners */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* More prominent, soft shadow */
+}
+
+/* Individual Grid Item (Product Card) */
+.grid-item {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0; /* Lighter, subtle border */
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out; /* Smoother transition */
+    display: flex;
+    flex-direction: column;
+}
+
+.grid-item:hover {
+    transform: translateY(-8px); /* More noticeable lift on hover */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* Stronger shadow on hover */
+}
+
+.grid-item a {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Product Image */
+.grid-item img {
+    width: 100%;
+    height: 220px; /* Slightly taller images */
+    object-fit: cover;
+    border-bottom: 1px solid #f0f0f0; /* Subtle separator */
+    transition: transform 0.3s ease-in-out; /* Image zoom on hover */
+}
+
+.grid-item a:hover img {
+    transform: scale(1.03); /* Slight zoom effect on image when hovering card */
+}
+
+/* Product Info Area */
+.grid-item > div:last-child {
+    padding: 20px; /* Increased padding */
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Product Name */
+.grid-item h3 {
+    margin-top: 0;
+    margin-bottom: 12px; /* More space below title */
+    font-size: 1.35em; /* Larger title */
+    font-weight: 600; /* Bolder title */
+    color: #333333; /* Darker title color */
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis; /* Truncate long names with ellipsis */
+}
+
+/* Product Price */
+.grid-item p {
+    margin-bottom: 0;
+    font-size: 1.25em; /* Larger price */
+    font-weight: 700; /* Extra bold price */
+    color: #e67e22; /* A modern orange for pricing */
+    letter-spacing: 0.5px; /* Slight letter spacing for price */
+}
+
+/* Pagination Styles */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    padding: 30px 20px;
+    margin-top: 20px;
+}
+
+.page-button {
+    display: inline-flex; /* Use flex for alignment */
+    align-items: center;
+    justify-content: center;
+    min-width: 40px; /* Minimum width for buttons */
+    height: 40px; /* Fixed height */
+    padding: 0 15px; /* Adjust padding */
+    margin: 0 8px;
+    border: 1px solid #007bff;
+    border-radius: 20px; /* Pill-shaped buttons */
+    text-decoration: none;
+    color: #007bff;
+    background-color: #ffffff;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.page-button:hover {
+    background-color: #007bff;
+    color: #fff;
+    border-color: #007bff;
+}
+
+.page-button.disabled {
+    background-color: #e9ecef;
+    color: #6c757d;
+    border-color: #e9ecef;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Current Page (if you add a class for it) */
+.page-button.current-page {
+    background-color: #007bff;
+    color: #fff;
+    border-color: #007bff;
+    font-weight: 700;
+}
+
+.show_warning_msg{
+    text-align:center;
+    border-radius:50px;
+    border:2px solid black;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .grid-container {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        padding: 25px;
+    }
+
+    .grid-item img {
+        height: 200px;
+    }
+
+    .grid-item h3 {
+        font-size: 1.25em;
+    }
+
+    .grid-item p {
+        font-size: 1.15em;
+    }
+}
+
+@media (max-width: 768px) {
+    .grid-container {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .grid-item img {
+        height: 180px;
+    }
+
+    .grid-item > div:last-child {
+        padding: 15px;
+    }
+
+    .grid-item h3 {
+        font-size: 1.15em;
+        margin-bottom: 8px;
+    }
+
+    .grid-item p {
+        font-size: 1.05em;
+    }
+
+    .page-button {
+        min-width: 35px;
+        height: 35px;
+        padding: 0 12px;
+        margin: 0 6px;
+    }
+}
+
+@media (max-width: 576px) {
+    .grid-container {
+        grid-template-columns: 1fr; /* Stack items vertically on very small screens */
+        gap: 15px;
+        padding: 15px;
+        margin: 15px auto;
+    }
+
+    .grid-item img {
+        height: 160px;
+    }
+
+    .grid-item > div:last-child {
+        padding: 12px;
+    }
+
+    .grid-item h3 {
+        font-size: 1.1em;
+    }
+
+    .grid-item p {
+        font-size: 1em;
+    }
+
+    .pagination-container {
+        padding: 20px 10px;
+    }
+
+    .page-button {
+        min-width: 30px;
+        height: 30px;
+        font-size: 0.9em;
+        padding: 0 10px;
+        margin: 0 4px;
+    }
+}
+</style>
+
+<div class="grid-container">
+    {% for item in final_data %}
+        <div class="grid-item">
+           
+            <a href="{% url 'detail' item.id %}">
+                <div>
+                    <img src="{{ item.image.url }}">
+                </div>
+                <div>
+                    <h3>{{ item.name }}</h3>
+                    <p>
+                        {{ item.prie }} BDT
+                    </p>
+
+                   
+                </div>
+            </a>
+        </div>
+    {% endfor %}
+</div>
+ <div class="show_warning_msg">
+    {% for msg in messages %}
+    <p>{{msg}}</p>
+
+    {% endfor %}
+ </div>
+
+<div class="pagination-container">
+
+    <!-- Previous -->
+    {% if final_data.has_previous %}
+        <a class="page-button" href="?page={{ final_data.previous_page_number }}">Previous</a>
+    
+    {% endif %}
+
+    {% for n in page_list %}
+    <a class="page-button" href="?page={{ n }}">{{n}}</a>
+    {% endfor %}
+
+
+    <!-- Next -->
+    {% if final_data.has_next %}
+        <a class="page-button" href="?page={{ final_data.next_page_number }}">Next</a>
+    {% else %}
+        <span class="page-button disabled">&raquo;</span>
+    {% endif %}
+
+</div>
+
+
+{% endblock %}

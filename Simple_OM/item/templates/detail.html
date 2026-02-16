@@ -1,0 +1,201 @@
+{% extends "main.html" %}
+
+{% block title %}{{ item.name }}{% endblock %}
+
+{% block content %}
+<style>
+  /* ===== Layout ===== */
+  .main-product {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin: 3rem auto;
+    max-width: 1100px;
+    padding: 1rem;
+  }
+
+  .main-product img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  .product-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .product-info h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #222;
+  }
+
+  .product-info p {
+    margin: 0.5rem 0;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  .product-info a {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.6rem 1.2rem;
+    background-color: #0077cc;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.3s;
+  }
+
+  .product-info a:hover {
+    background-color: #005fa3;
+  }
+
+  /* ===== Add to Cart Button (Redesigned) ===== */
+  .addcart {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .addcart button {
+    padding: 0.9rem 2rem;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, #ff7a18, #ff3e6c);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255, 90, 90, 0.3);
+    transition: all 0.25s ease;
+  }
+
+  .addcart button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(255, 90, 90, 0.45);
+  }
+
+  .addcart button:active {
+    transform: scale(0.95);
+  }
+
+  /* ===== Related Items Section ===== */
+  .grid-container {
+    max-width: 1100px;
+    margin: 4rem auto;
+    padding: 1rem;
+  }
+
+  .grid-container h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    color: #222;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 0.5rem;
+  }
+
+  .RI_products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .RI_products div {
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+  }
+
+  .RI_products div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  .RI_products img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .RI_products h3 {
+    margin: 0.5rem;
+    font-size: 1.1rem;
+    color: #333;
+  }
+
+  .RI_products p {
+    margin: 0 0.5rem 1rem;
+    color: #777;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 768px) {
+    .main-product {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .product-info {
+      text-align: center;
+    }
+
+    .product-info a {
+      margin: 1rem auto 0;
+    }
+  }
+</style>
+
+
+<div class="main-product">
+  <div class="product-image">
+    <img src="{{ item.image.url }}" alt="{{ item.name }}">
+  </div>
+
+  <div class="product-info">
+    <h2>{{ item.name }}</h2>
+    <p>Price: {{ item.prie }} BDT</p>
+    <p>Seller: {{ item.created_by.username }}</p>
+
+    {% if item.description %}
+      <p><strong>Info:</strong><br>{{ item.description }}</p>
+    {% endif %}
+
+    <a href="#">Contact Seller</a>
+  </div>
+</div>
+
+<div class="addcart">
+  <form method  = "POST" action="">
+   {% csrf_token %}
+  <button type = "submit">Add to Cart</button>
+  </form>
+</div>
+
+<div class="grid-container">
+  <div class="msg" >
+    {% for msg in messages %}
+    <p>{{msg}}</p>
+    {% endfor %}
+  </div>
+  <h2>Related Items</h2>
+  <div class="RI_products">
+    {% for item in related_items %}
+      <div>
+        <a href="{% url 'detail' item.id %}">
+          <img src="{{ item.image.url }}" alt="{{ item.name }}">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.prie }} BDT</p>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

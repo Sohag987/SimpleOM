@@ -1,0 +1,74 @@
+/* ---- Main Container ---- */
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ---- Product Card ---- */
+.product-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* ---- Image ---- */
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* ---- Product Title ---- */
+.product-card h3 {
+    margin-top: 12px;
+    font-size: 1.3rem;
+    color: #222;
+}
+
+/* ---- Price ---- */
+.product-card p {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #1a8917;
+    margin: 10px 0;
+}
+
+/* ---- Remove Button ---- */
+.product-card button {
+    padding: 8px 15px;
+    background: #ff4b4b;
+    border: none;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s;
+}
+
+.product-card button:hover {
+    background: #e63b3b;
+}
+
+/* ---- Messages ---- */
+.msg h5 {
+    background: #e1ffe1;
+    padding: 10px;
+    margin: 20px auto;
+    color: #0a6d0a;
+    width: fit-content;
+    border-radius: 6px;
+    font-size: 1rem;
+}

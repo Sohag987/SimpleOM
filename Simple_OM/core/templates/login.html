@@ -1,0 +1,90 @@
+{% extends "main.html" %}
+{% block title %}Log in{% endblock  %}
+{% block content %}
+
+<style>
+    /* Reset */
+
+/* Login card */
+.login_form {
+    width: 360px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Heading */
+.login_form h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: 600;
+}
+
+/* Labels */
+.login_form label {
+    display: block;
+    margin-bottom: 6px;
+    color: #444;
+    font-size: 14px;
+}
+
+/* Inputs */
+.login_form input[type="text"],
+.login_form input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.login_form input:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+}
+
+/* Submit Button */
+.login_form button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.login_form button[type="submit"]:hover {
+    background: #0056d2;
+}
+
+
+</style>
+
+
+<div class = "login_form">
+    <h2>
+       Log in  
+    </h2>
+    
+    <form method ="POST" action="">
+        {% csrf_token %}
+        <label>Username</label>
+        <input type="text" placeholder="Enter username" name="username" required>
+        <label>Password</label>
+        <input type ="password" placeholder="Enter Password" name="password" required>
+<button type="submit">Submit</button>
+    </form>
+
+</div>
+
+
+{% endblock  %}
